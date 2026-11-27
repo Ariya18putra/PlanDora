@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DoraPlan - Kantong Ajaib Beranda, Tabungan &amp; Olahraga</title>
+    <style>
+        /* ==================== VARIABEL TEMA DORAEMON (TERANG & GELAP) ==================== */
+        :root {
+            --dora-blue: #0093E9;
+            --dora-dark: #005BB5;
+            --dora-soft: #E0F4FD;
+            --dora-red: #E62E2D;
+            --dora-yellow: #FFD400;
+            --dora-gold: #F59E0B;
+            --bg-main: #F0F9FF;
+            --bg-card: #FFFFFF;
+            --bg-sub: #F8FAFC;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --shadow-card: 0 6px 20px rgba(0, 147, 233, 0.11);
+            --green: #10B981;
+            --green-soft: #D1FAE5;
+            --red-soft: #FFE4E6;
+            --amber-soft: #FEF3C7;
+            --purple: #8B5CF6;
+            --purple-soft: #EDE9FE;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #090E1A;
+            --bg-card: #111827;
+            --bg-sub: #1E293B;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --border-color: #293548;
+            --dora-soft: #0C2B42;
+            --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+            --green-soft: #064E3B;
+            --red-soft: #4C0519;
+            --amber-soft: #451A03;
+            --purple-soft: #2E1065;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.45;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .justify-end { justify-content: flex-end; }
+        .gap-1 { gap: 4px; }
+        .gap-2 { gap: 8px; }
+        .gap-3 { gap: 12px; }
+        .gap-4 { gap: 16px; }
+        .w-full { width: 100%; }
+        .mt-1 { margin-top: 4px; }
+        .mt-2 { margin-top: 8px; }
+        .mt-3 { margin-top: 12px; }
+        .mt-4 { margin-top: 16px; }
+        .mb-1 { margin-bottom: 4px; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-3 { margin-bottom: 12px; }
+        .mb-4 { margin-bottom: 16px; }
+        .pt-2 { padding-top: 8px; }
+        .pt-3 { padding-top: 12px; }
+        .p-2 { padding: 8px; }
+        .p-3 { padding: 12px; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .text-xs { font-size: 12px; }
+        .text-sm { font-size: 14px; }
+        .text-base { font-size: 16px; }
+        .text-lg { font-size: 18px; }
+        .text-xl { font-size: 20px; }
+        .text-2xl { font-size: 26px; }
+        .text-muted { color: var(--text-muted); }
+
+        button, input, select, textarea { font-family: inherit; }
+
+        /* ==================== TOMBOL MODERN PROFESIONAL ==================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 15px;
+            border-radius: 14px;
+            border: 1px solid transparent;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.15px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .btn:active { transform: scale(0.96); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0093E9 0%, #005BB5 100%);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 6px 16px -3px rgba(0, 147, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+        .btn-yellow {
+            background: linear-gradient(135deg, #FFD400 0%, #F59E0B 100%);
+            color: #1E293B;
+            font-weight: 800;
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 6px 16px -3px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+        .btn-red {
+            background: linear-gradient(135deg, #E62E2D 0%, #B91C1C 100%);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 6px 16px -3px rgba(230, 46, 45, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .btn-green {
+            background: linear-gradient(135deg, #10B981 0%, #047857 100%);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 6px 16px -3px rgba(16, 185, 129, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .btn-outline-blue {
+            background: var(--dora-soft);
+            color: var(--dora-blue);
+            border: 1.5px solid rgba(0, 147, 233, 0.35);
+            box-shadow: 0 2px 6px rgba(0, 147, 233, 0.08);
+        }
+        .btn-ghost {
+            background: var(--bg-sub);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+        }
+        .btn-sm { padding: 8px 11px; font-size: 12px; border-radius: 11px; gap: 5px; }
+        .btn-sm svg { width: 14px; height: 14px; }
+
+        .btn-icon {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border-radius: 11px;
+            background: var(--bg-sub);
+            color: var(--text-muted);
+            border: 1.5px solid var(--border-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.14s ease;
+        }
+        .btn-icon:active { transform: scale(0.92); }
+
+        .btn-dots-header {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.18s, transform 0.14s;
+        }
+        .btn-dots-header:active { transform: scale(0.93); background: rgba(255, 255, 255, 0.32); }
+        .btn-dots-header svg { width: 20px; height: 20px; }
+
+        .btn-nav-circle {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border-radius: 13px;
+            background: var(--bg-sub);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .btn-nav-circle svg { width: 18px; height: 18px; }
+
+        /* Dropdown Menu Titik Tiga Atas */
+        .header-menu-wrapper { position: relative; }
+        .header-dropdown {
+            position: absolute;
+            top: 46px;
+            right: 0;
+            width: 245px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            border-radius: 18px;
+            padding: 7px;
+            box-shadow: 0 16px 38px rgba(0, 20, 50, 0.28);
+            z-index: 55;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .dropdown-item:hover, .dropdown-item:active { background: var(--bg-sub); }
+        .dropdown-item svg { width: 17px; height: 17px; flex-shrink: 0; }
+        .dropdown-divider { height: 1px; background: var(--border-color); margin: 4px 6px; }
+
+        /* Day & Category Chips */
+        .day-chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 4px 2px 6px;
+            scrollbar-width: none;
+        }
+        .day-chips::-webkit-scrollbar { display: none; }
+        .day-chip {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 99px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        .day-chip.active {
+            background: linear-gradient(135deg, #0093E9 0%, #005BB5 100%);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 6px 14px -3px rgba(0, 147, 233, 0.45);
+        }
+        .sub-chip {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 11px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-sub);
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .sub-chip.active {
+            background: var(--dora-soft);
+            color: var(--dora-blue);
+            border-color: var(--dora-blue);
+        }
+        .day-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: #10B981; }
+        .day-chip.active .day-chip-dot { background: #FFD400; }
+
+        .form-group { margin-bottom: 13px; }
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 13px;
+            border: 1.5px solid var(--border-color);
+            background-color: var(--bg-sub);
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+        }
+        .form-control:focus { border-color: var(--dora-blue); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+        /* ==================== KARTU & HERO DORAEMON ==================== */
+        .card {
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .hero-blue {
+            background: linear-gradient(135deg, #0093E9 0%, #005BB5 100%);
+            color: #FFFFFF;
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: 0 10px 25px rgba(0, 147, 233, 0.3);
+        }
+        .hero-red {
+            background: linear-gradient(135deg, #E62E2D 0%, #991B1B 100%);
+            color: #FFFFFF;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(230, 46, 45, 0.28);
+        }
+        .hero-gold {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            color: #FFFFFF;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.25);
+        }
+        .hero-health {
+            background: linear-gradient(135deg, #0093E9 0%, #005BB5 58%, #059669 100%);
+            color: #FFFFFF;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 91, 181, 0.3);
+        }
+
+        .glass-stat {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 15px;
+            padding: 10px 11px;
+        }
+
+        .dora-collar {
+            height: 6px;
+            background: var(--dora-red);
+            border-radius: 99px;
+            position: relative;
+            margin: 10px auto 14px;
+            width: 100%;
+        }
+        .dora-bell {
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle at 35% 35%, #FFF176, #FFD400 60%, #D97706 100%);
+            border: 2px solid #92400E;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        }
+        .dora-bell::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: #78350F;
+            border-radius: 50%;
+        }
+
+        /* ==================== HALAMAN LOGIN / DAFTAR ==================== */
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+            background: radial-gradient(circle at top, #38BDF8 0%, #0093E9 48%, #005BB5 100%);
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-card);
+            border-radius: 28px;
+            padding: 24px 20px;
+            box-shadow: 0 20px 45px rgba(0, 30, 60, 0.35);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+        }
+        .avatar-upload-box {
+            position: relative;
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            border: 3px solid var(--dora-blue);
+            background: var(--dora-soft);
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0, 147, 233, 0.25);
+        }
+        .avatar-upload-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .avatar-upload-box input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            z-index: 5;
+        }
+        .avatar-badge-cam {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 91, 181, 0.9);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            text-align: center;
+            padding: 3px 0;
+            pointer-events: none;
+        }
+        .preset-avatar-btn {
+            padding: 6px;
+            border-radius: 14px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-sub);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .preset-avatar-btn.active { border-color: var(--dora-blue); background: var(--dora-soft); }
+        .preset-avatar-btn img { width: 34px; height: 34px; border-radius: 50%; display: block; }
+
+        /* ==================== HEADER & NAVIGASI BAWAH (3 TAB RAPI) ==================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: linear-gradient(135deg, #0093E9, #005BB5);
+            color: #FFFFFF;
+            padding: 12px 16px 14px;
+            border-bottom: 4px solid var(--dora-red);
+            box-shadow: 0 4px 16px rgba(0, 91, 181, 0.28);
+        }
+        .header-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .user-chip { display: flex; align-items: center; gap: 10px; }
+        .user-chip img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2.5px solid #FFFFFF;
+            object-fit: cover;
+            background: #E0F4FD;
+        }
+
+        .main-container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 16px 14px 112px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 14px;
+            right: 14px;
+            z-index: 35;
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: 0 12px 32px rgba(0, 30, 60, 0.18);
+            padding: 6px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .bottom-nav-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .nav-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 9px 6px;
+            border-radius: 18px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .nav-tab svg { width: 20px; height: 20px; }
+        .nav-tab.active {
+            background: linear-gradient(135deg, #0093E9, #005BB5);
+            color: #FFFFFF;
+            box-shadow: 0 5px 14px rgba(0, 147, 233, 0.38);
+        }
+
+        /* ==================== PILL BAR, KARTU JADWAL & CATATAN ==================== */
+        .pill-bar {
+            display: flex;
+            gap: 4px;
+            background: var(--bg-card);
+            padding: 5px;
+            border-radius: 16px;
+            border: 1.5px solid var(--border-color);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .pill-bar::-webkit-scrollbar { display: none; }
+        .pill-btn {
+            flex: 1 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 9px 10px;
+            border-radius: 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .pill-btn.active {
+            background: linear-gradient(135deg, #0093E9, #005BB5);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0, 147, 233, 0.32);
+        }
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 99px;
+            font-size: 10px;
+            font-weight: 800;
+            background: rgba(148, 163, 184, 0.22);
+            color: inherit;
+        }
+        .pill-btn.active .pill-badge { background: rgba(255, 255, 255, 0.25); color: #FFFFFF; }
+
+        .sched-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-left-width: 6px;
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: var(--shadow-card);
+        }
+        .sched-card.status-done { opacity: 0.65; }
+        .sched-card.status-ongoing {
+            border-color: #10B981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+        }
+
+        .note-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-left-width: 6px;
+            border-radius: 18px;
+            padding: 15px;
+            box-shadow: var(--shadow-card);
+        }
+        .note-card.pinned {
+            border-color: rgba(245, 158, 11, 0.55);
+            background: linear-gradient(to bottom right, var(--bg-card), rgba(254, 243, 199, 0.16));
+        }
+        .note-excerpt {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+        .note-meta-bar {
+            margin-top: 10px;
+            padding-top: 9px;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .btn-pin {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-sub);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .btn-pin.active { background: var(--amber-soft); border-color: #F59E0B; color: #D97706; }
+
+        /* ==================== RICH-TEXT & TABEL DALAM CATATAN ==================== */
+        .rich-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            padding: 8px;
+            background: var(--bg-sub);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            margin-bottom: 10px;
+        }
+        .fmt-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 9px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.12s, background 0.15s;
+        }
+        .fmt-btn:active { transform: scale(0.93); background: var(--dora-soft); color: var(--dora-blue); }
+
+        .table-tools-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 10px;
+            background: var(--dora-soft);
+            border: 1px solid rgba(0, 147, 233, 0.3);
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .rich-editor-area {
+            width: 100%;
+            min-height: 42vh;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-size: 15.5px;
+            line-height: 1.75;
+            outline: none;
+            overflow-x: auto;
+            word-break: break-word;
+        }
+        .rich-editor-area:empty::before {
+            content: attr(data-placeholder);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+        .rich-editor-area ul, .rich-editor-area ol,
+        .book-content ul, .book-content ol {
+            padding-left: 22px;
+            margin: 6px 0;
+        }
+
+        .rich-editor-area table,
+        .book-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 13.5px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .rich-editor-area th, .rich-editor-area td {
+            border: 1.5px solid var(--border-color);
+            padding: 8px 10px;
+            min-width: 65px;
+            vertical-align: top;
+            text-align: left;
+        }
+        .rich-editor-area th {
+            background: var(--dora-soft);
+            color: var(--dora-blue);
+            font-weight: 800;
+        }
+        .book-content th, .book-content td {
+            border: 1.5px solid var(--book-border);
+            padding: 8px 10px;
+            vertical-align: top;
+            text-align: left;
+        }
+        .book-content th {
+            background: rgba(0, 147, 233, 0.12);
+            color: var(--book-accent);
+            font-weight: 800;
+        }
+
+        /* ==================== MEDIA & LAMPIRAN FILE CATATAN ==================== */
+        .file-upload-dropzone {
+            position: relative;
+            border: 2px dashed var(--dora-blue);
+            background: var(--dora-soft);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .file-upload-dropzone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* ==================== 3 HALAMAN FULL-SCREEN KHUSUS CATATAN ==================== */
+        .fullscreen-page {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: var(--bg-main);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .fs-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 11px 14px;
+            background: var(--bg-card);
+            border-bottom: 1.5px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+        }
+        .fs-scroll-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 14px 42px;
+        }
+        .fs-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .editor-paper {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-radius: 22px;
+            padding: 18px 16px;
+            box-shadow: var(--shadow-card);
+        }
+        .editor-title-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-size: 21px;
+            font-weight: 800;
+            outline: none;
+            padding: 6px 0 12px;
+            border-bottom: 1.5px dashed var(--border-color);
+            margin-bottom: 12px;
+        }
+
+        /* Book Reader Mode */
+        .book-reader-page { transition: background-color 0.25s ease, color 0.25s ease; }
+        .book-reader-page[data-book-theme="sepia"] {
+            --book-bg: #F4ECD8;
+            --book-sheet: #FBF7EC;
+            --book-text: #2C2216;
+            --book-muted: #7C6A53;
+            --book-border: #DFD2B8;
+            --book-accent: #9A5B13;
+        }
+        .book-reader-page[data-book-theme="paper"] {
+            --book-bg: #EEF2F6;
+            --book-sheet: #FFFFFF;
+            --book-text: #1E293B;
+            --book-muted: #64748B;
+            --book-border: #E2E8F0;
+            --book-accent: #005BB5;
+        }
+        .book-reader-page[data-book-theme="night"] {
+            --book-bg: #0B1120;
+            --book-sheet: #131C31;
+            --book-text: #E2E8F0;
+            --book-muted: #94A3B8;
+            --book-border: #26334D;
+            --book-accent: #38BDF8;
+        }
+        .book-reader-page { background: var(--book-bg); color: var(--book-text); }
+        .book-topbar { background: var(--book-sheet); border-bottom: 1.5px solid var(--book-border); color: var(--book-text); }
+        .book-progress-strip { height: 3.5px; background: var(--book-border); width: 100%; flex-shrink: 0; }
+        .book-progress-bar { height: 100%; background: var(--book-accent); width: 0%; transition: width 0.12s linear; }
+        .book-sheet {
+            background: var(--book-sheet);
+            border: 1.5px solid var(--book-border);
+            border-radius: 20px;
+            padding: 26px 20px 30px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), inset 10px 0 18px -14px rgba(0, 0, 0, 0.18);
+            position: relative;
+            min-height: 72vh;
+        }
+        .book-chapter-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--book-accent);
+            text-align: center;
+        }
+        .book-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.3;
+            text-align: center;
+            margin-top: 8px;
+            color: var(--book-text);
+        }
+        .book-ornament {
+            text-align: center;
+            color: var(--book-accent);
+            font-size: 14px;
+            letter-spacing: 6px;
+            margin: 14px 0 18px;
+            opacity: 0.8;
+        }
+        .book-content {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.85;
+            color: var(--book-text);
+            text-align: left;
+            word-break: break-word;
+            overflow-x: auto;
+        }
+        .book-content.font-sm { font-size: 15px; }
+        .book-content.font-md { font-size: 17.5px; }
+        .book-content.font-lg { font-size: 20.5px; }
+
+        .book-theme-pill {
+            padding: 5px 8px;
+            border-radius: 9px;
+            border: 1.5px solid var(--book-border);
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .book-theme-pill.active {
+            border-color: var(--book-accent);
+            box-shadow: 0 0 0 2px rgba(0, 147, 233, 0.22);
+        }
+
+        /* File Viewer Full-Screen */
+        .file-viewer-page { background: #090D16; color: #F8FAFC; }
+        .fv-topbar { background: #111827; border-bottom: 1px solid #1F2937; color: #F8FAFC; }
+        .fv-stage {
+            flex: 1;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+        }
+        .fv-stage img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 12px;
+            transition: transform 0.2s ease;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+        }
+        .fv-stage video {
+            width: 100%;
+            max-width: 780px;
+            max-height: 75vh;
+            border-radius: 14px;
+            background: #000;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+        }
+        .fv-stage iframe {
+            width: 100%;
+            max-width: 820px;
+            height: 76vh;
+            border: none;
+            border-radius: 14px;
+            background: #FFFFFF;
+        }
+        .fv-text-box {
+            width: 100%;
+            max-width: 780px;
+            max-height: 75vh;
+            overflow: auto;
+            background: #111827;
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 18px;
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            color: #E5E7EB;
+        }
+        .fv-bottombar {
+            background: #111827;
+            border-top: 1px solid #1F2937;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .search-wrap { position: relative; }
+        .search-wrap svg {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+        .search-wrap input { padding-left: 38px; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .badge-ongoing { background: var(--green-soft); color: #059669; }
+        .badge-upcoming { background: var(--amber-soft); color: #D97706; }
+        .badge-done { background: var(--bg-sub); color: var(--text-muted); border: 1px solid var(--border-color); }
+        .badge-blue { background: var(--dora-soft); color: var(--dora-blue); }
+        .badge-red { background: var(--red-soft); color: var(--dora-red); }
+        .badge-green { background: var(--green-soft); color: #059669; }
+        .badge-purple { background: var(--purple-soft); color: var(--purple); }
+        [data-theme="dark"] .badge-green, [data-theme="dark"] .badge-ongoing { color: #34D399; }
+
+        .sub-item-list {
+            margin-top: 10px;
+            padding-left: 12px;
+            border-left: 2.5px dashed var(--dora-blue);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .sub-item-row { background: var(--bg-sub); padding: 7px 10px; border-radius: 10px; font-size: 12px; }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-sub);
+            border-radius: 99px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--dora-blue), #38BDF8);
+            border-radius: 99px;
+            transition: width 0.35s ease;
+        }
+        .progress-fill.green { background: linear-gradient(90deg, #10B981, #34D399); }
+
+        /* ==================== KALENDER PINTAR ==================== */
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+        .cal-head { text-align: center; font-size: 11px; font-weight: 800; color: var(--text-muted); padding: 4px 0; }
+        .cal-cell {
+            aspect-ratio: 1 / 1.08;
+            border-radius: 13px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-sub);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .cal-cell.today { border-color: var(--dora-yellow); background: var(--amber-soft); }
+        .cal-cell.cal-holiday {
+            color: var(--dora-red);
+            border-color: rgba(230, 46, 45, 0.32);
+            background: rgba(255, 228, 230, 0.38);
+        }
+        [data-theme="dark"] .cal-cell.cal-holiday { color: #FDA4AF; background: rgba(76, 5, 25, 0.45); }
+        .cal-cell.selected {
+            background: linear-gradient(135deg, #0093E9, #005BB5) !important;
+            border-color: var(--dora-dark) !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 12px rgba(0, 147, 233, 0.35);
+        }
+        .cal-dots { display: flex; gap: 3px; height: 6px; }
+        .cal-dot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; }
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.65; }
+        }
+        .cal-dot-pulse { animation: pulseDot 1.3s infinite ease-in-out; }
+
+        /* ==================== MODAL, TOAST & WATERMARK ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 65;
+            background: rgba(15, 23, 42, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-box {
+            width: 100%;
+            max-width: 470px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1.5px solid var(--border-color);
+        }
+
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 95;
+            background: #0F172A;
+            color: #FFFFFF;
+            border: 2px solid var(--dora-yellow);
+            padding: 10px 18px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            max-width: 92vw;
+            text-align: center;
+        }
+
+        .creator-watermark {
+            text-align: center;
+            padding: 18px 12px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+        .creator-watermark span {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 99px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--dora-blue);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .auth-watermark {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: #FFFFFF;
+            background: rgba(0, 40, 80, 0.45);
+            padding: 7px 16px;
+            border-radius: 99px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border-color); }
+        table.week-table { width: 100%; border-collapse: collapse; min-width: 580px; font-size: 12px; }
+        table.week-table th { background: var(--dora-blue); color: #FFFFFF; padding: 9px 10px; text-align: left; }
+        table.week-table td { padding: 9px 10px; border-top: 1px solid var(--border-color); vertical-align: top; }
+
+        .color-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid transparent; cursor: pointer; }
+        .color-swatch.active { border-color: var(--text-main); transform: scale(1.12); }
+
+        .emoji-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+        .emoji-btn {
+            padding: 8px 4px;
+            font-size: 20px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-sub);
+            cursor: pointer;
+        }
+        .emoji-btn.active { border-color: var(--dora-blue); background: var(--dora-soft); }
+
+        .day-check-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-sub);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast-box" class="toast hidden"></div>
+
+    <!-- ==================== 1. HALAMAN LOGIN / DAFTAR AKUN (AVATAR STATIS LANGSUNG TERMUAT) ==================== -->
+    <section id="auth-screen" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="text-center">
+                <div style="display:inline-flex;align-items:center;gap:6px;background:var(--dora-soft);color:var(--dora-blue);padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800;">
+                    <span>🔔</span><span>KANTONG AJAIB HARIANMU</span>
+                </div>
+                <h1 class="text-2xl font-extrabold mt-2" style="color:var(--dora-blue);">DoraPlan</h1>
+                <p id="auth-subtitle" class="text-xs text-muted mt-1">Buat profil pertamamu untuk menyimpan jadwal, tabungan &amp; catatan di perangkat ini.</p>
+                <div class="dora-collar"><div class="dora-bell"></div></div>
+            </div>
+
+            <form id="auth-form">
+                <div id="auth-avatar-section" class="mb-3">
+                    <div class="avatar-upload-box" title="Ketuk untuk pilih foto dari galeri">
+                        <img id="auth-avatar-preview" alt="Foto Profil" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%230093E9%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2256%22%20rx%3D%2238%22%20ry%3D%2234%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2234%22%20r%3D%229%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2234%22%20r%3D%229%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2234%22%20r%3D%223%22%20fill%3D%22%23111%22%2F%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2234%22%20r%3D%223%22%20fill%3D%22%23111%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2244%22%20r%3D%226%22%20fill%3D%22%23E62E2D%22%2F%3E%3Cpath%20d%3D%22M28%2058%20Q50%2076%2072%2058%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%2250%22%20x2%3D%2250%22%20y2%3D%2266%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2282%22%20width%3D%2256%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%23E62E2D%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2286%22%20r%3D%226%22%20fill%3D%22%23FFD400%22%20stroke%3D%22%2392400E%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E">
+                        <span class="avatar-badge-cam">📷 GALERI</span>
+                        <input type="file" id="auth-avatar-file" accept="image/*">
+                    </div>
+                    <p class="text-center text-xs text-muted mb-2">Ketuk foto di atas dari galeri atau pilih avatar:</p>
+                    <div id="auth-preset-list" class="grid-4">
+                        <button type="button" onclick="selectAuthPreset(0)" class="preset-avatar-btn active" data-av-idx="0">
+                            <img alt="Doraemon" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%230093E9%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2256%22%20rx%3D%2238%22%20ry%3D%2234%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2234%22%20r%3D%229%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2234%22%20r%3D%229%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2234%22%20r%3D%223%22%20fill%3D%22%23111%22%2F%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2234%22%20r%3D%223%22%20fill%3D%22%23111%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2244%22%20r%3D%226%22%20fill%3D%22%23E62E2D%22%2F%3E%3Cpath%20d%3D%22M28%2058%20Q50%2076%2072%2058%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%2250%22%20x2%3D%2250%22%20y2%3D%2266%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2282%22%20width%3D%2256%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%23E62E2D%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2286%22%20r%3D%226%22%20fill%3D%22%23FFD400%22%20stroke%3D%22%2392400E%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E">
+                            <span>Doraemon</span>
+                        </button>
+                        <button type="button" onclick="selectAuthPreset(1)" class="preset-avatar-btn" data-av-idx="1">
+                            <img alt="Lonceng" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%23E62E2D%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2252%22%20r%3D%2230%22%20fill%3D%22%23FFD400%22%20stroke%3D%22%2392400E%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2245%22%20width%3D%2260%22%20height%3D%227%22%20rx%3D%223%22%20fill%3D%22%23F59E0B%22%20stroke%3D%22%2392400E%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2262%22%20r%3D%226%22%20fill%3D%22%2378350F%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%2268%22%20x2%3D%2250%22%20y2%3D%2279%22%20stroke%3D%22%2378350F%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E">
+                            <span>Lonceng</span>
+                        </button>
+                        <button type="button" onclick="selectAuthPreset(2)" class="preset-avatar-btn" data-av-idx="2">
+                            <img alt="Baling" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%23005BB5%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2228%22%20width%3D%2268%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%23FFD400%22%2F%3E%3Crect%20x%3D%2246%22%20y%3D%2234%22%20width%3D%228%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23F59E0B%22%2F%3E%3Cpath%20d%3D%22M32%2074%20Q50%2056%2068%2074%20Z%22%20fill%3D%22%23FFD400%22%2F%3E%3C%2Fsvg%3E">
+                            <span>Baling</span>
+                        </button>
+                        <button type="button" onclick="selectAuthPreset(3)" class="preset-avatar-btn" data-av-idx="3">
+                            <img alt="Kantong" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%2338BDF8%22%2F%3E%3Cpath%20d%3D%22M20%2042%20L80%2042%20A30%2030%200%200%201%2020%2042%20Z%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23005BB5%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%2220%22%20y1%3D%2242%22%20x2%3D%2280%22%20y2%3D%2242%22%20stroke%3D%22%23005BB5%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E">
+                            <span>Kantong</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nama Pengguna</label>
+                    <input type="text" id="auth-username" class="form-control" required placeholder="Masukkan nama pengguna...">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Kata Sandi</label>
+                    <input type="password" id="auth-password" class="form-control" required placeholder="Masukkan kata sandi...">
+                </div>
+
+                <button type="submit" id="auth-submit-btn" class="btn btn-primary w-full" style="padding:13px;font-size:14px;">
+                    Buat Akun &amp; Masuk
+                </button>
+            </form>
+
+            <div id="auth-hint-box" class="text-center mt-3 text-xs text-muted">Semua data tersimpan aman di disk lokal perangkat ini.</div>
+        </div>
+
+        <div class="auth-watermark">
+            Creator &copy; Ariya Saputra, CMVB., CPSMS.
+        </div>
+    </section>
+
+    <!-- ==================== APLIKASI UTAMA ==================== -->
+    <div id="main-app" class="hidden">
+        <!-- Header Atas + Tombol Titik Tiga (⋮) Akun & Pengaturan -->
+        <header class="app-header">
+            <div class="header-inner">
+                <div class="user-chip">
+                    <img id="header-avatar" alt="Avatar" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%230093E9%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2256%22%20rx%3D%2238%22%20ry%3D%2234%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2234%22%20r%3D%229%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2234%22%20r%3D%229%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2234%22%20r%3D%223%22%20fill%3D%22%23111%22%2F%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2234%22%20r%3D%223%22%20fill%3D%22%23111%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2244%22%20r%3D%226%22%20fill%3D%22%23E62E2D%22%2F%3E%3Cpath%20d%3D%22M28%2058%20Q50%2076%2072%2058%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%2250%22%20x2%3D%2250%22%20y2%3D%2266%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2282%22%20width%3D%2256%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%23E62E2D%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2286%22%20r%3D%226%22%20fill%3D%22%23FFD400%22%20stroke%3D%22%2392400E%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E">
+                    <div>
+                        <div style="font-size:11px;opacity:0.92;font-weight:700;">Halo, Sahabat DoraPlan! 🔔</div>
+                        <div id="header-username" class="font-extrabold text-base">Pengguna</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div id="live-clock-badge" style="background:rgba(255,255,255,0.18);padding:7px 11px;border-radius:13px;font-size:12px;font-weight:800;border:1px solid rgba(255,255,255,0.22);">
+                        00:00
+                    </div>
+
+                    <!-- Menu Titik Tiga Atas -->
+                    <div class="header-menu-wrapper">
+                        <button type="button" onclick="toggleHeaderMenu(event)" class="btn-dots-header" title="Menu Akun &amp; Pengaturan" aria-label="Menu Titik Tiga">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="12" cy="5" r="2.2"/>
+                                <circle cx="12" cy="12" r="2.2"/>
+                                <circle cx="12" cy="19" r="2.2"/>
+                            </svg>
+                        </button>
+
+                        <div id="header-dots-dropdown" class="header-dropdown hidden">
+                            <button type="button" onclick="openAccountModalFromMenu()" class="dropdown-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="var(--dora-blue)" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                                <span>Akun &amp; Profil</span>
+                            </button>
+                            <button type="button" onclick="toggleThemeFromMenu()" class="dropdown-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                                <span id="menu-theme-label">Ganti ke Tema Gelap</span>
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <button type="button" onclick="closeHeaderMenu(); openBackupModal('export')" class="dropdown-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Cadangkan Data (JSON)</span>
+                            </button>
+                            <button type="button" onclick="closeHeaderMenu(); openBackupModal('import')" class="dropdown-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="var(--dora-blue)" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span>Pulihkan Data</span>
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <button type="button" onclick="closeHeaderMenu(); confirmResetAll()" class="dropdown-item" style="color:var(--dora-red);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                <span>Reset Semua Data</span>
+                            </button>
+                            <button type="button" onclick="closeHeaderMenu(); logoutUser()" class="dropdown-item" style="color:#D97706;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                <span>Logout Keluar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-container">
+
+            <!-- ==================== TAB 1: BERANDA (MENYATUKAN JADWAL, KALENDER & CATATAN) ==================== -->
+            <section id="tab-beranda" class="tab-panel">
+                <div class="hero-blue mb-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div id="home-today-date-label" style="font-size:11px;font-weight:800;letter-spacing:0.4px;opacity:0.92;">HARI INI</div>
+                            <h2 id="home-today-greeting" class="text-lg font-extrabold mt-1">Ringkasan Kantong Ajaib</h2>
+                            <div id="home-holiday-status" class="text-xs mt-1" style="opacity:0.95;">Hari kerja / belajar produktif</div>
+                        </div>
+                        <div class="flex gap-1">
+                            <button type="button" onclick="openScheduleModal()" class="btn btn-yellow btn-sm" title="Tambah Jadwal">+ Jadwal</button>
+                            <button type="button" onclick="openNoteEditor()" class="btn btn-sm" style="background:rgba(255,255,255,0.22);color:#fff;border-color:rgba(255,255,255,0.35);" title="Tulis Catatan">+ Catatan</button>
+                        </div>
+                    </div>
+
+                    <div class="grid-3 mt-3">
+                        <div class="glass-stat" onclick="switchBerandaSub('jadwal')" style="cursor:pointer;">
+                            <div class="text-xs font-bold" style="opacity:0.9;">📚 Jadwal Hari Ini</div>
+                            <div id="home-stat-sched" class="text-base font-extrabold mt-1">0 Agenda</div>
+                        </div>
+                        <div class="glass-stat" onclick="switchBerandaSub('kalender')" style="cursor:pointer;">
+                            <div class="text-xs font-bold" style="opacity:0.9;">⏰ Tempo Hutang</div>
+                            <div id="home-stat-due" class="text-base font-extrabold mt-1">0 Aktif</div>
+                        </div>
+                        <div class="glass-stat" onclick="switchBerandaSub('catatan')" style="cursor:pointer;">
+                            <div class="text-xs font-bold" style="opacity:0.9;">📖 Total Catatan</div>
+                            <div id="home-stat-notes" class="text-base font-extrabold mt-1">0 Catatan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segmented Switcher Beranda: Jadwal | Kalender | Catatan -->
+                <div class="pill-bar mb-4">
+                    <button type="button" onclick="switchBerandaSub('jadwal')" id="bsub-jadwal" class="pill-btn active">
+                        <span>📚 Jadwal</span>
+                    </button>
+                    <button type="button" onclick="switchBerandaSub('kalender')" id="bsub-kalender" class="pill-btn">
+                        <span>📅 Kalender</span>
+                    </button>
+                    <button type="button" onclick="switchBerandaSub('catatan')" id="bsub-catatan" class="pill-btn">
+                        <span>📝 Catatan</span>
+                    </button>
+                </div>
+
+                <!-- 1A. PANEL JADWAL DI BERANDA -->
+                <div id="beranda-panel-jadwal">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold">Jadwal Kegiatan</h3>
+                            <p class="text-xs text-muted">Jadwal rutin harian &amp; jadwal khusus tanggal</p>
+                        </div>
+                        <button type="button" onclick="openScheduleModal()" class="btn btn-primary btn-sm">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                            <span>Tambah</span>
+                        </button>
+                    </div>
+
+                    <div class="pill-bar mb-3" style="background:var(--bg-sub);">
+                        <button type="button" onclick="switchScheduleMode('rutin')" id="smode-rutin" class="pill-btn active">📚 Rutin Harian</button>
+                        <button type="button" onclick="switchScheduleMode('rekap')" id="smode-rekap" class="pill-btn">📊 Tabel Mingguan</button>
+                        <button type="button" onclick="switchScheduleMode('tanggal')" id="smode-tanggal" class="pill-btn">📅 Sesuai Tanggal</button>
+                    </div>
+
+                    <div id="sched-rutin-controls" class="mb-3">
+                        <div id="rutin-day-chips" class="day-chips"></div>
+                    </div>
+
+                    <div id="sched-dated-controls" class="card mb-3 hidden">
+                        <div class="grid-2">
+                            <div>
+                                <label class="form-label">Dari Tanggal</label>
+                                <input type="date" id="dated-filter-start" class="form-control" onchange="renderSchedules()">
+                            </div>
+                            <div>
+                                <label class="form-label">Sampai Tanggal</label>
+                                <input type="date" id="dated-filter-end" class="form-control" onchange="renderSchedules()">
+                            </div>
+                        </div>
+                        <div class="flex justify-end mt-2">
+                            <button type="button" onclick="resetDatedFilter()" class="btn btn-ghost btn-sm">Tampilkan Semua Tanggal</button>
+                        </div>
+                    </div>
+
+                    <div id="schedule-list-container" class="flex flex-col gap-3"></div>
+                </div>
+
+                <!-- 1B. PANEL KALENDER PINTAR DI BERANDA -->
+                <div id="beranda-panel-kalender" class="hidden">
+                    <div class="card mb-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <button type="button" onclick="changeCalMonth(-1)" class="btn-nav-circle" title="Bulan Sebelumnya">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                            </button>
+                            <div class="text-center">
+                                <h3 id="cal-month-title" class="text-base font-extrabold">Bulan Tahun</h3>
+                                <button type="button" onclick="jumpToTodayCal()" style="background:none;border:none;color:var(--dora-blue);font-size:11px;font-weight:800;cursor:pointer;">Ke Hari Ini</button>
+                            </div>
+                            <button type="button" onclick="changeCalMonth(1)" class="btn-nav-circle" title="Bulan Berikutnya">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="cal-grid mb-2">
+                            <div class="cal-head" style="color:var(--dora-red);">Min</div>
+                            <div class="cal-head">Sen</div>
+                            <div class="cal-head">Sel</div>
+                            <div class="cal-head">Rab</div>
+                            <div class="cal-head">Kam</div>
+                            <div class="cal-head">Jum</div>
+                            <div class="cal-head">Sab</div>
+                        </div>
+                        <div id="cal-days-grid" class="cal-grid"></div>
+
+                        <div class="flex flex-wrap gap-3 mt-3 pt-3 text-xs text-muted" style="border-top:1px solid var(--border-color);">
+                            <span class="flex items-center gap-1"><i class="cal-dot" style="background:#E62E2D;"></i> Libur/Tgl Merah</span>
+                            <span class="flex items-center gap-1"><i class="cal-dot" style="background:#0093E9;"></i> Jadwal</span>
+                            <span class="flex items-center gap-1"><i class="cal-dot" style="background:#F59E0B;"></i> Tempo Hutang/Piutang</span>
+                            <span class="flex items-center gap-1"><i class="cal-dot" style="background:#8B5CF6;"></i> Catatan</span>
+                            <span class="flex items-center gap-1"><i class="cal-dot" style="background:#10B981;"></i> Kas Masuk</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                            <div>
+                                <div class="text-xs text-muted font-bold">Agenda, Libur &amp; Keuangan Tanggal:</div>
+                                <h3 id="cal-selected-title" class="text-base font-extrabold">-</h3>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="quickAddScheduleOnCal()" class="btn btn-primary btn-sm">+ Jadwal</button>
+                                <button type="button" onclick="quickAddSavingsOnCal()" class="btn btn-yellow btn-sm">+ Kas</button>
+                            </div>
+                        </div>
+                        <div id="cal-detail-container" class="flex flex-col gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- 1C. PANEL CATATAN PRIBADI DI BERANDA -->
+                <div id="beranda-panel-catatan" class="hidden">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold">Catatan Pribadi</h3>
+                            <p class="text-xs text-muted">Mendukung tabel, teks tebal/miring/coret &amp; lampiran</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="openCategoryModal()" class="btn btn-outline-blue btn-sm">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                                <span>Kategori</span>
+                            </button>
+                            <button type="button" onclick="openNoteEditor()" class="btn btn-primary btn-sm">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                                <span>Tulis</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="search-wrap mb-3">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="note-search-input" class="form-control" placeholder="Cari judul, isi catatan, kategori, atau file..." oninput="renderNotes()">
+                    </div>
+
+                    <div id="note-category-chips" class="day-chips mb-1"></div>
+                    <div id="note-subcategory-chips" class="day-chips mb-3 hidden"></div>
+
+                    <div id="notes-list-container" class="flex flex-col gap-3"></div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: TABUNGAN KANTONG AJAIB ==================== -->
+            <section id="tab-tabungan" class="tab-panel hidden">
+                <div class="pill-bar mb-4">
+                    <button type="button" onclick="switchSavingsSub('kas')" id="ssub-kas" class="pill-btn active">💰 Catatan Kas</button>
+                    <button type="button" onclick="switchSavingsSub('hutang')" id="ssub-hutang" class="pill-btn">🧾 Hutang &amp; Piutang</button>
+                    <button type="button" onclick="switchSavingsSub('target')" id="ssub-target" class="pill-btn">🎯 Target Beli</button>
+                </div>
+
+                <!-- 2A. CATATAN KAS UTAMA (TERMASUK REKAP & BACKUP DI DALAM KAS) -->
+                <div id="panel-savings-kas">
+                    <div class="hero-blue mb-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span style="font-size:11px;font-weight:800;letter-spacing:0.5px;opacity:0.92;">TOTAL KESELURUHAN KAS</span>
+                                    <button type="button" onclick="openCustomBalanceModal()" class="btn btn-sm" style="background:rgba(255,255,255,0.22);color:#fff;padding:4px 9px;font-size:11px;border-color:rgba(255,255,255,0.25);">
+                                        ✏️ Kustom Saldo
+                                    </button>
+                                </div>
+                                <div id="savings-total-balance" class="text-2xl font-extrabold mt-1">Rp 0</div>
+                                <div id="savings-initial-info" class="text-xs mt-1" style="opacity:0.9;">Saldo awal kustom: Rp 0</div>
+                            </div>
+                            <button type="button" onclick="openSavingsModal()" class="btn btn-yellow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                                <span>Catat Kas</span>
+                            </button>
+                        </div>
+
+                        <div id="main-target-box" class="hidden mt-3 pt-3" style="border-top:1px solid rgba(255,255,255,0.2);">
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span id="main-target-label">Target Tabungan</span>
+                                <span id="main-target-pct">0%</span>
+                            </div>
+                            <div style="height:8px;background:rgba(0,0,0,0.25);border-radius:99px;overflow:hidden;">
+                                <div id="main-target-bar" style="height:100%;background:var(--dora-yellow);width:0%;transition:width 0.4s;"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid-2 mt-4">
+                            <div class="glass-stat">
+                                <div class="text-xs font-bold" style="color:#A7F3D0;">↓ Total Masuk</div>
+                                <div id="savings-total-in" class="text-base font-extrabold mt-1">Rp 0</div>
+                            </div>
+                            <div class="glass-stat">
+                                <div class="text-xs font-bold" style="color:#FECDD3;">↑ Total Keluar</div>
+                                <div id="savings-total-out" class="text-base font-extrabold mt-1">Rp 0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REKAP & BACKUP TABUNGAN KAS -->
+                    <div class="card mb-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-extrabold">📊 Rekap &amp; Backup Tabungan Kas</h3>
+                                <p id="rekap-period-desc" class="text-xs text-muted">Ringkasan masuk, keluar, cicilan &amp; target</p>
+                            </div>
+                            <button type="button" onclick="toggleKasRekapPanel()" id="btn-toggle-kas-rekap" class="btn btn-outline-blue btn-sm">
+                                Sembunyikan ▴
+                            </button>
+                        </div>
+
+                        <div id="kas-rekap-body" class="mt-3 pt-3" style="border-top:1.5px solid var(--border-color);">
+                            <div class="pill-bar mb-3" style="background:var(--bg-sub);">
+                                <button type="button" onclick="setRekapPeriod('mingguan')" id="rper-mingguan" class="pill-btn active">Minggu Ini</button>
+                                <button type="button" onclick="setRekapPeriod('bulanan')" id="rper-bulanan" class="pill-btn">Bulan Ini</button>
+                                <button type="button" onclick="setRekapPeriod('tahunan')" id="rper-tahunan" class="pill-btn">Tahun Ini</button>
+                                <button type="button" onclick="setRekapPeriod('semua')" id="rper-semua" class="pill-btn">Semua Waktu</button>
+                            </div>
+
+                            <div class="grid-2 mb-3">
+                                <div class="p-3" style="background:var(--green-soft);border-radius:15px;border:1px solid rgba(16,185,129,0.28);">
+                                    <div class="text-xs font-extrabold" style="color:#059669;">↓ Kas Masuk</div>
+                                    <div id="rekap-total-in" class="text-base font-extrabold mt-1" style="color:#059669;">Rp 0</div>
+                                    <div id="rekap-count-in" class="text-xs text-muted mt-1">0 transaksi</div>
+                                </div>
+                                <div class="p-3" style="background:var(--red-soft);border-radius:15px;border:1px solid rgba(230,46,45,0.25);">
+                                    <div class="text-xs font-extrabold" style="color:var(--dora-red);">↑ Kas Keluar</div>
+                                    <div id="rekap-total-out" class="text-base font-extrabold mt-1" style="color:var(--dora-red);">Rp 0</div>
+                                    <div id="rekap-count-out" class="text-xs text-muted mt-1">0 transaksi</div>
+                                </div>
+                            </div>
+
+                            <div class="p-3 mb-3" style="background:var(--dora-soft);border-radius:15px;border:1px solid rgba(0,147,233,0.3);">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-extrabold" style="color:var(--dora-blue);">Selisih Kas Periode Ini</span>
+                                    <span id="rekap-net-flow" class="text-base font-extrabold" style="color:var(--dora-blue);">Rp 0</span>
+                                </div>
+                                <div class="grid-2 mt-2 pt-2 text-xs" style="border-top:1px dashed rgba(0,147,233,0.25);">
+                                    <div>
+                                        <div class="text-muted">Cicilan Hutang Dibayar:</div>
+                                        <div id="rekap-debt-paid" class="font-extrabold" style="color:var(--dora-red);">Rp 0</div>
+                                        <div id="rekap-debt-rem-all" class="text-muted mt-1">Sisa Hutang: Rp 0</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-muted">Cicilan Piutang Diterima:</div>
+                                        <div id="rekap-piutang-paid" class="font-extrabold" style="color:#059669;">Rp 0</div>
+                                        <div id="rekap-piutang-rem-all" class="text-muted mt-1">Sisa Piutang: Rp 0</div>
+                                    </div>
+                                </div>
+                                <div class="mt-2 pt-2 text-xs flex justify-between" style="border-top:1px dashed rgba(0,147,233,0.25);">
+                                    <span id="rekap-goal-dep" class="font-bold">Setoran Target: Rp 0</span>
+                                    <span id="rekap-goal-acc" class="font-extrabold" style="color:var(--dora-blue);">Terkumpul Target: Rp 0</span>
+                                </div>
+                            </div>
+
+                            <div class="grid-2">
+                                <button type="button" onclick="copyFinancialReportText()" class="btn btn-outline-blue btn-sm">
+                                    📋 Salin Laporan Rekap
+                                </button>
+                                <button type="button" onclick="openFinanceBackupModal()" class="btn btn-primary btn-sm">
+                                    💾 Salin Backup JSON
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIWAYAT CATATAN KAS -->
+                    <div class="card">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                            <h3 class="text-base font-extrabold">Riwayat Catatan Kas</h3>
+                            <div class="flex gap-1">
+                                <button type="button" onclick="setSavingsFilter('semua')" id="sf-semua" class="btn btn-primary btn-sm">Semua</button>
+                                <button type="button" onclick="setSavingsFilter('masuk')" id="sf-masuk" class="btn btn-ghost btn-sm">Masuk</button>
+                                <button type="button" onclick="setSavingsFilter('keluar')" id="sf-keluar" class="btn btn-ghost btn-sm">Keluar</button>
+                            </div>
+                        </div>
+                        <div id="savings-list-container" class="flex flex-col gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- 2B. HUTANG & PIUTANG + PENCICILAN -->
+                <div id="panel-savings-hutang" class="hidden">
+                    <div class="hero-red mb-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div style="font-size:11px;font-weight:800;letter-spacing:0.5px;opacity:0.95;">SISA HUTANG &amp; PIUTANG AKTIF</div>
+                                <div id="debt-remaining-total" class="text-2xl font-extrabold mt-1">Rp 0</div>
+                                <div id="debt-active-info" class="text-xs mt-1" style="opacity:0.92;">0 aktif • 0 riwayat lunas</div>
+                            </div>
+                            <button type="button" onclick="openDebtModal()" class="btn btn-yellow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                                <span>Catat Baru</span>
+                            </button>
+                        </div>
+
+                        <div class="grid-2 mt-4">
+                            <div class="glass-stat">
+                                <div class="text-xs font-bold" style="color:#FECDD3;">🔴 Sisa Hutang Saya</div>
+                                <div id="debt-my-rem" class="text-base font-extrabold mt-1">Rp 0</div>
+                            </div>
+                            <div class="glass-stat">
+                                <div class="text-xs font-bold" style="color:#A7F3D0;">🟢 Sisa Piutang (Orang)</div>
+                                <div id="debt-piutang-rem" class="text-base font-extrabold mt-1">Rp 0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                            <div>
+                                <h3 class="text-base font-extrabold">Daftar Hutang, Piutang &amp; Cicilan</h3>
+                                <p class="text-xs text-muted">Catatan lunas otomatis berpindah ke Riwayat Lunas</p>
+                            </div>
+                            <div class="flex gap-1">
+                                <button type="button" onclick="setDebtKindFilter('semua')" id="dk-semua" class="btn btn-primary btn-sm">Semua</button>
+                                <button type="button" onclick="setDebtKindFilter('hutang')" id="dk-hutang" class="btn btn-ghost btn-sm">Hutang</button>
+                                <button type="button" onclick="setDebtKindFilter('piutang')" id="dk-piutang" class="btn btn-ghost btn-sm">Piutang</button>
+                            </div>
+                        </div>
+
+                        <div class="pill-bar mb-3" style="background:var(--bg-sub);">
+                            <button type="button" onclick="setDebtFilter('aktif')" id="df-aktif" class="pill-btn active">
+                                <span>⏳ Belum Lunas</span>
+                                <span id="df-count-aktif" class="pill-badge">0</span>
+                            </button>
+                            <button type="button" onclick="setDebtFilter('lunas')" id="df-lunas" class="pill-btn">
+                                <span>✅ Riwayat Lunas</span>
+                                <span id="df-count-lunas" class="pill-badge">0</span>
+                            </button>
+                        </div>
+                        <div id="debt-list-container" class="flex flex-col gap-3"></div>
+                    </div>
+                </div>
+
+                <!-- 2C. TABUNGAN TARGET -->
+                <div id="panel-savings-target" class="hidden">
+                    <div class="hero-gold mb-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div style="font-size:11px;font-weight:800;letter-spacing:0.5px;opacity:0.95;">DANA TERKUMPUL DI TARGET AKTIF</div>
+                                <div id="goal-collected-total" class="text-2xl font-extrabold mt-1">Rp 0</div>
+                                <div id="goal-active-info" class="text-xs mt-1" style="opacity:0.95;">0 target impian aktif</div>
+                            </div>
+                            <button type="button" onclick="openGoalModal()" class="btn btn-primary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                                <span>Target Baru</span>
+                            </button>
+                        </div>
+
+                        <div class="grid-2 mt-4">
+                            <div class="glass-stat">
+                                <div class="text-xs font-bold">Total Harga Target</div>
+                                <div id="goal-needed-total" class="text-base font-extrabold mt-1">Rp 0</div>
+                            </div>
+                            <div class="glass-stat">
+                                <div class="text-xs font-bold">Kekurangan Dana</div>
+                                <div id="goal-shortage-total" class="text-base font-extrabold mt-1">Rp 0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="mb-3">
+                            <h3 class="text-base font-extrabold">Target Barang &amp; Impian</h3>
+                            <p class="text-xs text-muted">Catat cicilan nabung bertahap &amp; pantau progres</p>
+                        </div>
+                        <div class="pill-bar mb-3" style="background:var(--bg-sub);">
+                            <button type="button" onclick="setGoalFilter('aktif')" id="gf-aktif" class="pill-btn active">
+                                <span>🎯 Target Berjalan</span>
+                                <span id="gf-count-aktif" class="pill-badge">0</span>
+                            </button>
+                            <button type="button" onclick="setGoalFilter('tercapai')" id="gf-tercapai" class="pill-btn">
+                                <span>🏆 Riwayat Tercapai</span>
+                                <span id="gf-count-tercapai" class="pill-badge">0</span>
+                            </button>
+                        </div>
+                        <div id="goal-list-container" class="flex flex-col gap-3"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: OLAHRAGA & KESEHATAN TUBUH ==================== -->
+            <section id="tab-olahraga" class="tab-panel hidden">
+                <div class="hero-health mb-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div style="font-size:11px;font-weight:800;letter-spacing:0.5px;opacity:0.95;">OLAHRAGA &amp; KESEIMBANGAN TUBUH</div>
+                            <div id="health-bmi-headline" class="text-xl font-extrabold mt-1">IMT: - • Belum Diukur</div>
+                            <div id="health-diff-headline" class="text-xs mt-1" style="opacity:0.95;">Catat berat &amp; tinggi badan mingguan untuk memantau perubahan</div>
+                        </div>
+                        <button type="button" onclick="openBodyCheckModal()" class="btn btn-yellow btn-sm">
+                            ⚖️ Cek Mingguan
+                        </button>
+                    </div>
+                    <div class="grid-3 mt-4">
+                        <div class="glass-stat">
+                            <div class="text-xs font-bold">Berat Terkini</div>
+                            <div id="health-cur-weight" class="text-base font-extrabold mt-1">- kg</div>
+                        </div>
+                        <div class="glass-stat">
+                            <div class="text-xs font-bold">Tinggi Badan</div>
+                            <div id="health-cur-height" class="text-base font-extrabold mt-1">- cm</div>
+                        </div>
+                        <div class="glass-stat">
+                            <div class="text-xs font-bold">Target Ideal</div>
+                            <div id="health-ideal-range" class="text-sm font-extrabold mt-1">- kg</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3A. Jadwal Olahraga Harian Sesuai Berat Badan & Kondisi Penyakit -->
+                <div class="card mb-4">
+                    <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                        <div>
+                            <h3 class="text-base font-extrabold">🏃 Jadwal Olahraga Harian Disarankan</h3>
+                            <p id="workout-focus-desc" class="text-xs text-muted">Disesuaikan dengan berat badan &amp; kondisi kesehatan</p>
+                        </div>
+                        <button type="button" onclick="applyWorkoutToSchedule()" class="btn btn-green btn-sm">
+                            📅 Pasang ke Jadwal
+                        </button>
+                    </div>
+                    <div id="workout-plan-container" class="flex flex-col gap-2 mt-3"></div>
+                </div>
+
+                <!-- 3B. Berat & Tinggi Badan Mingguan + Riwayat Kondisi Kesehatan -->
+                <div class="card mb-4">
+                    <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold">⚖️ Berat, Tinggi &amp; Kondisi Kesehatan</h3>
+                            <p class="text-xs text-muted">Menyesuaikan saran diet, kebutuhan cairan &amp; olahraga aman</p>
+                        </div>
+                        <button type="button" onclick="openBodyCheckModal()" class="btn btn-outline-blue btn-sm">+ Log Pekan Ini</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Kondisi / Riwayat Penyakit Saat Ini</label>
+                        <select id="health-condition-select" class="form-control" onchange="saveHealthCondition()">
+                            <option value="sehat">✅ Sehat / Tanpa Keluhan Khusus</option>
+                            <option value="asma">🫁 Asma / Mudah Sesak Napas</option>
+                            <option value="sendi">🦵 Nyeri Lutut / Sendi / Punggung</option>
+                            <option value="maag">🔥 Maag / GERD / Asam Lambung</option>
+                            <option value="hipertensi">❤️‍🩹 Hipertensi / Tekanan Darah Tinggi</option>
+                            <option value="diabetes">🩸 Diabetes / Kontrol Gula Darah</option>
+                            <option value="jantung">💓 Pemulihan / Sensitif Jantung</option>
+                        </select>
+                    </div>
+
+                    <div id="body-logs-container" class="flex flex-col gap-2"></div>
+                </div>
+
+                <!-- 3C. Auto-Hitung Kalori Makanan & Saran Menu / Diet -->
+                <div class="card mb-4">
+                    <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold">🍽️ Konsumsi Makanan &amp; Auto-Kalori (kkal)</h3>
+                            <p id="calorie-target-subtitle" class="text-xs text-muted">Kebutuhan kalori harian: 2.000 kkal</p>
+                        </div>
+                        <button type="button" onclick="openFoodModal()" class="btn btn-primary btn-sm">+ Hitung Makanan</button>
+                    </div>
+
+                    <div class="grid-2 mb-3">
+                        <div class="p-3" style="background:var(--bg-sub);border-radius:14px;border:1px solid var(--border-color);">
+                            <div class="text-xs text-muted font-bold">Kalori Masuk Hari Ini</div>
+                            <div id="food-total-kcal" class="text-lg font-extrabold mt-1" style="color:var(--dora-blue);">0 kkal</div>
+                        </div>
+                        <div class="p-3" style="background:var(--bg-sub);border-radius:14px;border:1px solid var(--border-color);">
+                            <div class="text-xs text-muted font-bold">Perkiraan Perubahan Berat</div>
+                            <div id="food-est-weight-change" class="text-sm font-extrabold mt-1">0,00 kg / hari</div>
+                            <div id="food-kcal-balance-label" class="text-xs text-muted">Selisih: 0 kkal</div>
+                        </div>
+                    </div>
+
+                    <div id="diet-advice-box" class="p-3 mb-3" style="background:var(--dora-soft);border-radius:14px;border:1px solid rgba(0,147,233,0.3);"></div>
+
+                    <div class="mb-3">
+                        <div class="form-label mb-1">Tambah Cepat Menu Populer:</div>
+                        <div class="flex flex-wrap gap-1">
+                            <button type="button" onclick="quickAddFood('Nasi Goreng', 450)" class="btn btn-ghost btn-sm">+ Nasi Goreng (450)</button>
+                            <button type="button" onclick="quickAddFood('Nasi Putih (1 porsi)', 205)" class="btn btn-ghost btn-sm">+ Nasi Putih (205)</button>
+                            <button type="button" onclick="quickAddFood('Ayam Dada Panggang', 165)" class="btn btn-ghost btn-sm">+ Ayam Dada (165)</button>
+                            <button type="button" onclick="quickAddFood('Telur Rebus', 78)" class="btn btn-ghost btn-sm">+ Telur Rebus (78)</button>
+                            <button type="button" onclick="quickAddFood('Bakso Sapi', 325)" class="btn btn-ghost btn-sm">+ Bakso (325)</button>
+                        </div>
+                    </div>
+
+                    <div id="food-logs-container" class="flex flex-col gap-2"></div>
+                </div>
+
+                <!-- 3D. Kebutuhan Cairan Tubuh Dinamis (33 ml x BB) -->
+                <div class="card mb-4">
+                    <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                        <div>
+                            <h3 class="text-base font-extrabold">💧 Kebutuhan Cairan Tubuh Harian</h3>
+                            <p id="water-target-desc" class="text-xs text-muted">Target harian: 1.980 ml (33 ml × 60 kg)</p>
+                        </div>
+                        <span id="water-pct-badge" class="badge badge-blue">0%</span>
+                    </div>
+
+                    <div class="flex justify-between text-xs font-extrabold mb-1">
+                        <span id="water-consumed-label" style="color:var(--dora-blue);">0 ml diminum hari ini</span>
+                        <span id="water-remaining-label" class="text-muted">Kurang 1.980 ml</span>
+                    </div>
+                    <div class="progress-track mb-3">
+                        <div id="water-progress-bar" class="progress-fill" style="width:0%;"></div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="addWaterIntake(200)" class="btn btn-outline-blue btn-sm">+200 ml (Gelas)</button>
+                        <button type="button" onclick="addWaterIntake(350)" class="btn btn-outline-blue btn-sm">+350 ml</button>
+                        <button type="button" onclick="addWaterIntake(600)" class="btn btn-primary btn-sm">+600 ml (Botol)</button>
+                        <button type="button" onclick="resetWaterToday()" class="btn btn-ghost btn-sm">Reset Hari Ini</button>
+                    </div>
+                </div>
+
+                <!-- 3E. Laporan Kesehatan Harian, Mingguan, Bulanan & Tahunan -->
+                <div class="card">
+                    <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold">📊 Laporan Kesehatan &amp; Olahraga</h3>
+                            <p id="health-rep-period-desc" class="text-xs text-muted">Rekap nutrisi, hidrasi, olahraga &amp; berat badan</p>
+                        </div>
+                        <button type="button" onclick="copyHealthReportText()" class="btn btn-outline-blue btn-sm">📋 Salin Laporan</button>
+                    </div>
+
+                    <div class="pill-bar mb-4" style="background:var(--bg-sub);">
+                        <button type="button" onclick="setHealthReportPeriod('harian')" id="hper-harian" class="pill-btn active">Harian</button>
+                        <button type="button" onclick="setHealthReportPeriod('mingguan')" id="hper-mingguan" class="pill-btn">Mingguan</button>
+                        <button type="button" onclick="setHealthReportPeriod('bulanan')" id="hper-bulanan" class="pill-btn">Bulanan</button>
+                        <button type="button" onclick="setHealthReportPeriod('tahunan')" id="hper-tahunan" class="pill-btn">Tahunan</button>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="p-3" style="background:var(--bg-sub);border-radius:14px;border:1px solid var(--border-color);">
+                            <div class="text-xs text-muted font-bold">Total Asupan Kalori</div>
+                            <div id="hrep-total-kcal" class="text-base font-extrabold mt-1" style="color:var(--dora-blue);">0 kkal</div>
+                            <div id="hrep-avg-kcal" class="text-xs text-muted mt-1">Rata-rata: 0 kkal/hari</div>
+                        </div>
+                        <div class="p-3" style="background:var(--bg-sub);border-radius:14px;border:1px solid var(--border-color);">
+                            <div class="text-xs text-muted font-bold">Konsumsi Cairan Tubuh</div>
+                            <div id="hrep-total-water" class="text-base font-extrabold mt-1" style="color:#0EA5E9;">0 ml (0 L)</div>
+                            <div id="hrep-water-days" class="text-xs text-muted mt-1">0 hari tercatat</div>
+                        </div>
+                        <div class="p-3" style="background:var(--bg-sub);border-radius:14px;border:1px solid var(--border-color);">
+                            <div class="text-xs text-muted font-bold">Aktivitas Olahraga Selesai</div>
+                            <div id="hrep-workout-sessions" class="text-base font-extrabold mt-1" style="color:#10B981;">0 sesi</div>
+                            <div id="hrep-workout-mins" class="text-xs text-muted mt-1">Total durasi: 0 menit</div>
+                        </div>
+                        <div class="p-3" style="background:var(--bg-sub);border-radius:14px;border:1px solid var(--border-color);">
+                            <div class="text-xs text-muted font-bold">Tren Berat Badan</div>
+                            <div id="hrep-weight-trend" class="text-base font-extrabold mt-1">-</div>
+                            <div id="hrep-bmi-status" class="text-xs text-muted mt-1">Status IMT: -</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="creator-watermark">
+                <span>Creator &copy; Ariya Saputra, CMVB., CPSMS.</span>
+            </footer>
+        </main>
+
+        <!-- Navigasi Bawah Rapi: 3 Menu Utama (Beranda, Tabungan, Olahraga) -->
+        <nav class="bottom-nav">
+            <div class="bottom-nav-inner">
+                <button type="button" onclick="switchMainTab('beranda')" id="nav-beranda" class="nav-tab active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span>Beranda</span>
+                </button>
+                <button type="button" onclick="switchMainTab('tabungan')" id="nav-tabungan" class="nav-tab">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                    <span>Tabungan</span>
+                </button>
+                <button type="button" onclick="switchMainTab('olahraga')" id="nav-olahraga" class="nav-tab">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    <span>Olahraga</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ==================== MODAL AKUN & PROFIL (DARI TITIK 3 ATAS) ==================== -->
+    <div id="account-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="text-base font-extrabold">Profil &amp; Keamanan Akun</h3>
+                <button type="button" onclick="closeAccountModal()" class="btn-icon">✕</button>
+            </div>
+            <form id="profile-form">
+                <div class="text-center mb-3">
+                    <div class="avatar-upload-box">
+                        <img id="profile-avatar-preview" alt="Foto Profil" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%230093E9%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2256%22%20rx%3D%2238%22%20ry%3D%2234%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2234%22%20r%3D%229%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2234%22%20r%3D%229%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2234%22%20r%3D%223%22%20fill%3D%22%23111%22%2F%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2234%22%20r%3D%223%22%20fill%3D%22%23111%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2244%22%20r%3D%226%22%20fill%3D%22%23E62E2D%22%2F%3E%3Cpath%20d%3D%22M28%2058%20Q50%2076%2072%2058%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%2250%22%20x2%3D%2250%22%20y2%3D%2266%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2282%22%20width%3D%2256%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%23E62
